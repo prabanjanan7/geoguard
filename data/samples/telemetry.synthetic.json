@@ -1,0 +1,26 @@
+{
+  "synthetic": true,
+  "frames": [
+    {
+      "frame_index": 120,
+      "timestamp": "2026-11-20T10:15:04.120Z",
+      "time_offset_s": 0.0,
+      "uav": {"lat": 13.0827, "lon": 80.2707, "agl_m": 95.0, "msl_m": 102.4},
+      "attitude": {
+        "roll_deg": 1.2,
+        "pitch_deg": -62.5,
+        "yaw_deg": 214.0,
+        "frame": "gimbal",
+        "convention": "NED_ZYX_intrinsic",
+        "yaw_reference": "true_north",
+        "pitch_zero": "horizon"
+      },
+      "camera": {
+        "focal_px": [1450.0, 1450.0],
+        "principal_point_px": [960.0, 540.0],
+        "image_size_px": [1920, 1080],
+        "distortion": {"model": "brown_conrady", "k1": 0, "k2": 0, "p1": 0, "p2": 0, "k3": 0}
+      }
+    }
+  ]
+}

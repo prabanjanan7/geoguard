@@ -1,0 +1,73 @@
+{
+  "job_id": "job_synthetic_001",
+  "scenario_id": "scenario_synthetic_001",
+  "synthetic": true,
+  "status": "done",
+  "sources": [{"name": "Synthetic fixture", "date": "2026-12-01", "licence": "synthetic test data"}],
+  "detections_geojson": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "geometry": {"type": "Point", "coordinates": [80.27112, 13.08301]},
+        "properties": {
+          "id": "det_synthetic_001",
+          "track_id": "trk_synthetic_001",
+          "object_class": "building",
+          "bounding_box": {"x_min": 412, "y_min": 288, "x_max": 530, "y_max": 391},
+          "timestamp": "2026-11-20T10:15:04.120Z",
+          "source": "uav",
+          "damage_level": "severe",
+          "confidence": 0.91,
+          "synthetic": true
+        }
+      }
+    ]
+  },
+  "zones": [
+    {
+      "zone_id": "zone_synthetic_01",
+      "geometry": {"type": "Polygon", "coordinates": [[[80.27, 13.08], [80.28, 13.08], [80.28, 13.09], [80.27, 13.09], [80.27, 13.08]]]},
+      "n_buildings_assessed": 1,
+      "damage_index": 0.75,
+      "population_est": 100,
+      "population_norm": 0.5,
+      "flood_fraction": 0.2,
+      "blocked_edge_fraction": 0.2,
+      "detour_ratio": 1.2,
+      "reachable_by_road": true,
+      "access_penalty": 0.2,
+      "severity_score": 0.6,
+      "priority_rank": 1,
+      "road_status": "partially_blocked",
+      "evidence_flags": ["synthetic_fixture"],
+      "nearest_facilities": [],
+      "rationale": "Synthetic fixture only; no real assessment was performed."
+    }
+  ],
+  "plans": [
+    {
+      "zone_id": "zone_synthetic_01",
+      "allocations": [{"resource_type": "boat", "quantity": 1, "origin": "Synthetic Depot", "reason": "Synthetic fixture allocation."}],
+      "route": {
+        "origin": {"lat": 13.05, "lon": 80.25},
+        "destination": {"lat": 13.0827, "lon": 80.2707},
+        "status": "ok",
+        "distance_m": 6400,
+        "eta_s": 1100,
+        "geometry": {"type": "LineString", "coordinates": [[80.25, 13.05], [80.2707, 13.0827]]},
+        "avoids_blocked_edges": true,
+        "blocked_edges_removed": 1,
+        "computed_by": "synthetic_fixture",
+        "eta_source": "osm_graph_speed_model",
+        "google_maps_url": null
+      },
+      "explanation": "Synthetic fixture only; no response plan was computed.",
+      "llm_used": false
+    }
+  ],
+  "trace": [],
+  "georef_eval": null,
+  "edge_benchmark": null,
+  "versions": {"api": "0.1.0", "model": "synthetic_fixture", "llm": "none"}
+}

@@ -1,0 +1,13 @@
+{
+  "synthetic": true,
+  "resources": [
+    {
+      "resource_id": "res_synthetic_boat_01",
+      "resource_type": "boat",
+      "quantity_available": 3,
+      "origin": {"name": "Synthetic Depot", "lat": 13.05, "lon": 80.25},
+      "vehicle_class": "boat",
+      "capacity_per_unit": 10
+    }
+  ]
+}

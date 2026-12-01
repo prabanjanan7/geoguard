@@ -1,0 +1,23 @@
+# Render Blueprint. Free web service: 512 MB RAM, 0.1 CPU, sleeps after 15 idle minutes.
+services:
+  - type: web
+    name: disaster-assessment-api   # TODO(human): rename if desired
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    # One worker: two would double RAM on a 512 MB instance.
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: APP_ENV
+        value: production
+      - key: ALLOWED_ORIGINS
+        sync: false   # TODO(human): '["https://<project>.web.app"]'
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL_PRIMARY
+        value: gemini-3.8-flash
+      - key: GEMINI_MODEL_FALLBACK
+        value: gemini-3.5-flash-lite

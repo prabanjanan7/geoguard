@@ -1,0 +1,9 @@
+# Runtime dependencies (Render). Pinned; verified 2026-12-01.
+# Added per phase to keep cold start and RAM low:
+#   P2: pyproj==3.7.2   P5: earthengine-api   P6: networkx, shapely   P7: google-adk==2.15.1
+#   P8: firebase-admin
+fastapi==0.165.0
+uvicorn[standard]==0.55.0
+pydantic==2.14.4
+pydantic-settings==2.16.3
+pyproj==3.7.2

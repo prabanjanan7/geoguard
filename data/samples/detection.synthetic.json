@@ -1,0 +1,16 @@
+{
+  "id": "det_synthetic_001",
+  "track_id": "trk_synthetic_001",
+  "object_class": "building",
+  "bounding_box": {"x_min": 412, "y_min": 288, "x_max": 530, "y_max": 391},
+  "confidence": 0.91,
+  "geometry": {"type": "Point", "coordinates": [80.27112, 13.08301]},
+  "timestamp": "2026-11-20T10:15:04.120Z",
+  "frame_index": 120,
+  "source": "uav",
+  "damage_level": "severe",
+  "damage_confidence": 0.84,
+  "georef_error_est_m": 6.0,
+  "provenance": {"model_id": "fixture-detector", "model_version": "0.0.0", "damage_source": "classifier"},
+  "synthetic": true
+}
