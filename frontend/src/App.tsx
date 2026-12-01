@@ -36,8 +36,11 @@ export default function App({
 
   return (
     <div className="app-shell">
+      <a className="skip-link" href="#workspace-main">
+        Skip to main content
+      </a>
       <header className="topbar">
-        <a className="brand" href="#overview" aria-label="Geoguard home">
+        <a className="brand" href="#workspace-main" aria-label="Geoguard home">
           <span className="brand-mark" aria-hidden="true">
             <i />
           </span>
@@ -52,6 +55,7 @@ export default function App({
               key={item}
               type="button"
               className={view === item ? "nav-item active" : "nav-item"}
+              aria-pressed={view === item}
               onClick={() => setView(item)}
             >
               {item}
@@ -70,7 +74,7 @@ export default function App({
         </div>
       </header>
 
-      <main id="overview" className="workspace">
+      <main id="workspace-main" className="workspace">
         <section className="page-heading">
           <div>
             <p className="eyebrow">
@@ -90,6 +94,7 @@ export default function App({
             className="sample-button"
             onClick={() => setSampleOpen((open) => !open)}
             aria-expanded={sampleOpen}
+            aria-controls="sample-status"
           >
             <span aria-hidden="true">{sampleOpen ? "✓" : "▶"}</span>
             {sampleOpen ? "Sample assessment loaded" : "Open sample assessment"}
@@ -110,11 +115,9 @@ export default function App({
           <span className="sample-tag">SYNTHETIC</span>
         </section>
 
-        {sampleOpen && (
-          <p role="status" className="action-feedback">
-            Sample workspace is ready. All figures and map marks below are illustrative.
-          </p>
-        )}
+        <p id="sample-status" role="status" className="action-feedback" hidden={!sampleOpen}>
+          Sample workspace is ready. All figures and map marks below are illustrative.
+        </p>
         <p className="backend-status" role="status" aria-live="polite">
           <span className={`live-dot ${status}`} />
           {STATUS_TEXT[status]}
@@ -363,38 +366,45 @@ export default function App({
           <section className="panel workflow-panel" aria-labelledby="workflow-title">
             <div className="panel-heading">
               <div>
-                <p className="eyebrow">PROCESS OVERVIEW</p>
-                <h2 id="workflow-title">Assessment workflow</h2>
+                <p className="eyebrow">DISASTER RESPONSE PIPELINE</p>
+                <h2 id="workflow-title">Assessment stages</h2>
               </div>
               <span className="workflow-tag">PREVIEW</span>
             </div>
             <ol className="workflow-steps">
-              <li className="done">
-                <span>✓</span>
+              <li className="sample">
+                <span>1</span>
                 <div>
-                  <strong>Imagery intake</strong>
-                  <small>Sample input · synthetic</small>
+                  <strong>Imagery and telemetry intake</strong>
+                  <small>UAV and satellite inputs · sample only</small>
                 </div>
               </li>
-              <li className="done">
-                <span>✓</span>
+              <li className="sample">
+                <span>2</span>
                 <div>
-                  <strong>Object review</strong>
-                  <small>Example output only</small>
+                  <strong>Detection and damage review</strong>
+                  <small>Example observations · synthetic</small>
                 </div>
               </li>
               <li className="pending">
                 <span>3</span>
                 <div>
-                  <strong>Geospatial analysis</strong>
-                  <small>API connection required</small>
+                  <strong>Georeference and map</strong>
+                  <small>Math prototype · real GCP evaluation pending</small>
                 </div>
               </li>
               <li className="pending">
                 <span>4</span>
                 <div>
-                  <strong>Response planning</strong>
-                  <small>Not connected</small>
+                  <strong>Prioritize impact and access</strong>
+                  <small>Spatial and population data not connected</small>
+                </div>
+              </li>
+              <li className="pending">
+                <span>5</span>
+                <div>
+                  <strong>Plan and allocate response</strong>
+                  <small>Recommendation and dispatch APIs not connected</small>
                 </div>
               </li>
             </ol>

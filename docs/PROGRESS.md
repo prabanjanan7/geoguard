@@ -1,19 +1,19 @@
 # Progress
 
-| Phase | Status | Gate evidence |
-|---|---|---|
-| P0 Scaffold, tooling, CI, version check | **Done locally, awaiting approval** | All checks pass locally (`scripts/check_all.sh`). CI goes green on the first push to GitHub (not yet pushed). Version report in `VERSIONS.md`. |
-| P1 Schemas, fixtures, validators | **Done locally, awaiting approval** | 10 schema contract tests pass; Ruff and mypy pass. Full-suite execution is still hanging at the existing `/health` TestClient test in this environment. |
-| P2 Georef | Blocked on human inputs (below) for the evaluation part; maths can start | |
-| P3–P10 | Not started | |
+| Phase                                   | Status                                                              | Gate evidence                                                                                                                                                                               |
+| --------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| P0 Scaffold, tooling, CI, version check | **Preview deployed**                                                | Firebase Hosting live at https://geoguard-887f5.web.app/. Frontend and Hosting deploy passed. Backend CI lint failed on `main`; lint fixes are pushed to `fix/backend-lint`, awaiting a PR. |
+| P1 Schemas, fixtures, validators        | **Implemented locally**                                             | 10 schema contract tests passed locally; backend CI did not reach type-checking or tests because lint failed.                                                                               |
+| P2 Georef                               | **Math implementation present; evaluation blocked on human inputs** | Analytic test cases exist. Accuracy cannot be reported until UAV footage, telemetry and at least 20 real GCPs are supplied.                                                                 |
+| P3–P10                                  | Not started                                                         |                                                                                                                                                                                             |
 
 ## P0 summary
 
 - Repo layout per master prompt §6. Empty packages for later phases.
 - Backend: FastAPI app factory, `/health`, `/config`, env settings, CORS allow-list, generic 500 handler, docs off in production. 6 tests, 100% coverage.
-- Frontend: React + Vite + TS strict shell with landmarks, live status region, wake-up probe with retry. 5 tests incl. axe. Build 69 KB gzip.
+- Frontend: React + Vite + TypeScript preview with landmarks, skip link, keyboard view navigation, backend status, and clearly labeled synthetic scenario panel. Firebase Hosting deploys from GitHub Actions.
 - CI: backend lint/type/test (coverage ≥ 80%)/bandit/pip-audit; frontend lint/format/type/test/audit/build; gitleaks; heavy-file guard.
-- Deploy config: `render.yaml`, `firebase.json` (cache and security headers), deny-all `firestore.rules`.
+- Deploy config: `render.yaml`, `firebase.json` (cache and security headers), deny-all `firestore.rules`, Firebase Hosting GitHub workflows.
 
 ## P1 summary
 
@@ -24,12 +24,11 @@
 
 ## Human-owned inputs (needed, in order)
 
-| Needed by | Input | Notes |
-|---|---|---|
-| Before first live deploy | Verify the Geoguard GitHub repository and Firebase Hosting workflow | Hosting preview is generated from pull requests; merge deploys to live. |
-| **Before P2 evaluation** | UAV clip + per-frame telemetry + **20+ GCPs** | Licence of clip must permit public demo |
-| P3 | Detector/segmenter choice and weights; dataset licence checks | See ARCHITECTURE §9 |
-| P5 | GEE noncommercial registration + service account; `<DEMO_SCENARIO_1..N>` with AOI and dates | Community tier |
-| P7 | Gemini API key; actual free-tier rate limits | |
-| P8 | Firebase project, App Check provider (reCAPTCHA Enterprise or v3), admin service account; Render service | |
-| P9 | Demo resource inventory (or approve synthetic, flagged) | |
+| Needed by                | Input                                                                                                    | Notes                                   |
+| ------------------------ | -------------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| **Before P2 evaluation** | UAV clip + per-frame telemetry + **20+ GCPs**                                                            | Licence of clip must permit public demo |
+| P3                       | Detector/segmenter choice and weights; dataset licence checks                                            | See ARCHITECTURE §9                     |
+| P5                       | GEE noncommercial registration + service account; `<DEMO_SCENARIO_1..N>` with AOI and dates              | Community tier                          |
+| P7                       | Gemini API key; actual free-tier rate limits                                                             |                                         |
+| P8                       | Firebase project, App Check provider (reCAPTCHA Enterprise or v3), admin service account; Render service |                                         |
+| P9                       | Demo resource inventory (or approve synthetic, flagged)                                                  |                                         |
