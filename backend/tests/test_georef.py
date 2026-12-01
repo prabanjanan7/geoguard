@@ -1,7 +1,7 @@
 """Analytic georeferencing vectors and evaluator safeguards."""
 
 import json
-from math import isclose, radians, sqrt
+from math import radians, sqrt
 from pathlib import Path
 from typing import Any
 
@@ -9,7 +9,6 @@ import pytest
 from pyproj import Geod
 
 from backend.georef import (
-    CameraMount,
     ControlPointObservation,
     ErrorBudget,
     GeorefConfig,
@@ -45,9 +44,7 @@ class NorthSlopeDEM:
         self.slope = slope
 
     def sample_elevation_m(self, lat_deg: float, lon_deg: float) -> float:
-        azimuth, _, distance = _WGS84.inv(
-            self.origin_lon, self.origin_lat, lon_deg, lat_deg
-        )
+        azimuth, _, distance = _WGS84.inv(self.origin_lon, self.origin_lat, lon_deg, lat_deg)
         north_m = distance * __import__("math").cos(radians(azimuth))
         return self.slope * north_m
 
@@ -84,9 +81,7 @@ def _config(max_range_m: float = 10_000) -> GeorefConfig:
 def _distance_and_azimuth(
     frame: TelemetryFrame, result_lon: float, result_lat: float
 ) -> tuple[float, float]:
-    azimuth, _, distance = _WGS84.inv(
-        frame.uav.lon, frame.uav.lat, result_lon, result_lat
-    )
+    azimuth, _, distance = _WGS84.inv(frame.uav.lon, frame.uav.lat, result_lon, result_lat)
     return float(distance), float(azimuth % 360)
 
 
@@ -128,12 +123,8 @@ def test_roll_sign_moves_right_of_center_to_opposite_sides() -> None:
 
     positive_result = georeference_pixel(right_pixel, positive, FlatDEM(), _config())
     negative_result = georeference_pixel(right_pixel, negative, FlatDEM(), _config())
-    _, positive_azimuth = _distance_and_azimuth(
-        positive, *positive_result.geometry.coordinates
-    )
-    _, negative_azimuth = _distance_and_azimuth(
-        negative, *negative_result.geometry.coordinates
-    )
+    _, positive_azimuth = _distance_and_azimuth(positive, *positive_result.geometry.coordinates)
+    _, negative_azimuth = _distance_and_azimuth(negative, *negative_result.geometry.coordinates)
 
     assert 90 < positive_azimuth < 180
     assert 0 < negative_azimuth < 90
