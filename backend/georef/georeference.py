@@ -1,13 +1,14 @@
 """Camera ray, NED rotation, and terrain intersection for UAV detections."""
 
 from dataclasses import dataclass, field
-from math import atan2, cos, floor, hypot, isfinite, radians, sin, sqrt
+from math import atan2, cos, hypot, isfinite, radians, sin, sqrt
 
 from pyproj import Geod
 
 from backend.schemas import Anchor, Detection, PointGeometry, SourceType
 from backend.schemas.telemetry import Attitude, Camera, TelemetryFrame
-from .dem import DEMError, ElevationModel
+
+from .dem import ElevationModel
 
 _WGS84 = Geod(ellps="WGS84")
 
@@ -109,7 +110,9 @@ def pixel_for_detection(detection: Detection) -> tuple[float, float]:
     return x, y
 
 
-def undistort_pixel(pixel: tuple[float, float], camera: Camera, config: GeorefConfig) -> tuple[float, float]:
+def undistort_pixel(
+    pixel: tuple[float, float], camera: Camera, config: GeorefConfig
+) -> tuple[float, float]:
     """Invert Brown-Conrady distortion using bounded fixed-point iterations."""
     u, v = pixel
     fx, fy = camera.focal_px

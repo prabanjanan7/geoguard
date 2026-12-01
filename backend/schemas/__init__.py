@@ -16,7 +16,7 @@ from .common import (
     VehicleClass,
 )
 from .detection import Detection, Provenance
-from .geojson import Feature, FeatureCollection, GeoJSONGeometry
+from .geojson import Feature, FeatureCollection, GeoJSONGeometry, PointGeometry
 from .resources import ResourceInventory, ResourceInventoryBatch
 from .results import ResponsePlan, ResultEnvelope, Route, Zone
 from .telemetry import TelemetryBatch, TelemetryFrame
@@ -34,6 +34,7 @@ __all__ = [
     "GeoJSONGeometry",
     "JobState",
     "ObjectClass",
+    "PointGeometry",
     "Provenance",
     "ResourceInventory",
     "ResourceInventoryBatch",

@@ -1085,3 +1085,24 @@ td:first-child {
 .content-grid.view-response-plan .workflow-panel {
   grid-column: 1/-1;
 }
+.skip-link {
+  position: fixed;
+  top: -60px;
+  left: 16px;
+  z-index: 10;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: #fff;
+  color: #142a39;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 3px 12px #0d243533;
+}
+.skip-link:focus {
+  top: 12px;
+}
+.workflow-steps li.sample > span {
+  border-color: #cde8df;
+  background: #e9f5ef;
+  color: #458b72;
+}
