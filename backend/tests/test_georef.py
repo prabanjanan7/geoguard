@@ -1,7 +1,7 @@
 """Analytic georeferencing vectors and evaluator safeguards."""
 
 import json
-from math import radians, sqrt
+from math import cos, radians, sqrt
 from pathlib import Path
 from typing import Any
 
@@ -45,7 +45,7 @@ class NorthSlopeDEM:
 
     def sample_elevation_m(self, lat_deg: float, lon_deg: float) -> float:
         azimuth, _, distance = _WGS84.inv(self.origin_lon, self.origin_lat, lon_deg, lat_deg)
-        north_m = distance * __import__("math").cos(radians(azimuth))
+        north_m = float(distance) * cos(radians(azimuth))
         return self.slope * north_m
 
 
