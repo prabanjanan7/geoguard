@@ -28,7 +28,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or get_settings()
     is_prod = settings.app_env == "production"
     app = FastAPI(
-        title="Disaster Assessment API",
+        title="Geoguard API",
         version=__version__,
         # Interactive docs are useful in dev but widen the public surface in prod.
         docs_url=None if is_prod else "/docs",

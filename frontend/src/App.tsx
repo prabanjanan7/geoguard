@@ -37,12 +37,12 @@ export default function App({
   return (
     <div className="app-shell">
       <header className="topbar">
-        <a className="brand" href="#overview" aria-label="Disaster Assessment home">
+        <a className="brand" href="#overview" aria-label="Geoguard home">
           <span className="brand-mark" aria-hidden="true">
             <i />
           </span>
           <span>
-            ResQ<span className="brand-light">Atlas</span>
+            Geoguard
             <small>DISASTER RESPONSE INTELLIGENCE</small>
           </span>
         </a>
@@ -420,7 +420,7 @@ export default function App({
       </main>
       <footer className="footer">
         <span>
-          ResQAtlas <b>·</b> Assessment workspace preview
+          Geoguard <b>·</b> Assessment workspace preview
         </span>
         <span>Sample data is synthetic and for demonstration only.</span>
         <span>No external map data loaded</span>

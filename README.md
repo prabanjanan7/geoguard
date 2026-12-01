@@ -1,4 +1,4 @@
-# `<PROJECT_NAME>`
+# Geoguard
 
 Integrated agentic AI system for disaster damage assessment and emergency response planning (floods, cyclones, earthquakes), aligned with ISRO's Disaster Management Support Programme.
 
