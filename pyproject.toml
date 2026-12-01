@@ -1,5 +1,5 @@
 [project]
-name = "disaster-assessment-backend"
+name = "geoguard-backend"
 version = "0.1.0"
 description = "Agentic disaster damage assessment and emergency response planning (backend)."
 requires-python = ">=3.11"

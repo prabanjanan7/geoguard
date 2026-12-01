@@ -1,6 +1,6 @@
 # Architecture and Data Contracts (v3)
 
-Integrated agentic disaster assessment system. One pipeline, one schema.
+Geoguard is an integrated agentic disaster assessment system. One pipeline, one schema.
 CRS everywhere: WGS84 (EPSG:4326). GeoJSON order: `[lon, lat]`.
 
 v3 supersedes v2 completely. It merges v2's contracts with the free-stack

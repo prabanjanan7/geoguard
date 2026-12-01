@@ -26,7 +26,7 @@
 
 | Needed by | Input | Notes |
 |---|---|---|
-| Before first push | `<PROJECT_NAME>` and GitHub repo | Placeholders remain in README |
+| Before first live deploy | Verify the Geoguard GitHub repository and Firebase Hosting workflow | Hosting preview is generated from pull requests; merge deploys to live. |
 | **Before P2 evaluation** | UAV clip + per-frame telemetry + **20+ GCPs** | Licence of clip must permit public demo |
 | P3 | Detector/segmenter choice and weights; dataset licence checks | See ARCHITECTURE §9 |
 | P5 | GEE noncommercial registration + service account; `<DEMO_SCENARIO_1..N>` with AOI and dates | Community tier |
