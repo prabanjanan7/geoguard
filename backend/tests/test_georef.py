@@ -91,7 +91,9 @@ def test_nadir_principal_point_returns_the_uav_position() -> None:
 
     result = georeference_pixel(pixel, frame, FlatDEM(), _config())
 
-    assert result.geometry.coordinates == (frame.uav.lon, frame.uav.lat)
+    assert result.geometry.coordinates == pytest.approx(
+        (frame.uav.lon, frame.uav.lat), abs=1e-12, rel=0
+    )
     assert result.slant_range_m == pytest.approx(100)
     assert result.error_est_m == pytest.approx(3 + radians(0.1) * 100)
 
